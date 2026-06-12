@@ -124,6 +124,12 @@ snapshot_download('$MODELS_REPO', cache_dir=os.path.dirname(dest))
         sed -i '' 's/ckpt = torch.load(file, map_location="cpu")/ckpt = torch.load(file, map_location="cpu", weights_only=False)/' "$patch_file" 2>/dev/null || true
     fi
 
+    # rapid-table API 兼容性补丁
+    local table_file="$VENV_PATH/lib/python3.12/site-packages/magic_pdf/model/sub_modules/table/rapidtable/rapid_table.py"
+    if [[ -f "$table_file" ]]; then
+        sed -i '' 's/model_path=slanet_plus_model_path/model_dir_or_path=slanet_plus_model_path/' "$table_file" 2>/dev/null || true
+    fi
+
     echo ""
     echo -e "${GREEN}✅ 初始化完成！${NC}"
     exit 0
