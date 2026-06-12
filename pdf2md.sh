@@ -90,7 +90,7 @@ setup_environment() {
     "device-mode": "cpu",
     "table-config": {"model": "rapid_table", "enable": true, "max_time": 400},
     "layout-config": {"model": "doclayout_yolo"},
-    "formula-config": {"mfd_model": "yolo_v8_mfd", "mfr_model": "unimernet_small", "enable": true},
+    "formula-config": {"mfd_model": "yolo_v8_mfd", "mfr_model": "unimernet_small", "enable": false},
     "latex-delimiter-config": null,
     "llm-aided-config": null
 }
