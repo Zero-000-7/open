@@ -1,0 +1,10 @@
+magic-pdf
+opencv-python-headless
+openai
+ultralytics
+doclayout-yolo
+rapid-table
+shapely
+pyclipper
+ftfy
+modelscope
